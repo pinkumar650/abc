@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flipkart MegaStore | Online Shopping Site for Mobiles, Electronics, Fashion & More</title>
+  <meta name="description" content="Shop India's favorite online store for Mobiles, Laptops, Fashion, Appliances, and Home Essentials with Flipkart Assured quality and fast delivery.">
+  
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       HEADER BAR
+       ========================================================================== -->
+  <header class="header-bar">
+    <div class="header-container">
+      <!-- Logo -->
+      <a href="#" class="logo-box" onclick="resetFilters(); return false;">
+        <span class="logo-main">Flipkart</span>
+        <span class="logo-sub">Explore <span class="plus-badge">Plus <i class="fa-solid fa-star"></i></span></span>
+      </a>
+
+      <!-- Search Input -->
+      <div class="search-container">
+        <div class="search-input-wrapper">
+          <input type="text" id="searchInput" placeholder="Search for products, brands and more..." autocomplete="off">
+          <button class="search-btn" id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+        <div class="search-autocomplete" id="searchAutocomplete">
+          <!-- Autocomplete results rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <a href="admin.html" class="nav-link" title="Open Admin & Seller Portal" style="background: rgba(255,255,255,0.18); padding: 0.35rem 0.75rem; border-radius: 4px; font-weight:700;">
+          <i class="fa-solid fa-user-gear"></i>
+          <span>Seller Admin</span>
+        </a>
+        <button class="login-btn" id="loginBtn" onclick="openModal('loginModal')">Login</button>
+        <a href="#" class="nav-link" id="wishlistNavBtn" onclick="openModal('wishlistModal'); return false;">
+          <i class="fa-regular fa-heart"></i>
+          <span>Wishlist</span>
+          <span class="badge-count" id="wishlistCount">0</span>
+        </a>
+        <a href="#" class="nav-link" id="cartNavBtn" onclick="openModal('cartModal'); return false;">
+          <i class="fa-solid fa-cart-shopping"></i>
+          <span>Cart</span>
+          <span class="badge-count" id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       MAIN SEARCH BOX SECTION (TOP OF MAIN BODY)
+       ========================================================================== -->
+  <section class="main-search-section">
+    <div class="main-search-container">
+      <div class="main-search-box">
+        <i class="fa-solid fa-magnifying-glass search-box-icon"></i>
+        <input type="text" id="mainSearchInput" placeholder="Search for products, brands, models, or categories..." autocomplete="off">
+        <button class="main-search-btn" id="mainSearchBtn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+        <div class="search-autocomplete" id="mainSearchAutocomplete">
+          <!-- Autocomplete results rendered by JS -->
+        </div>
+      </div>
+
+      <div class="search-tags-row">
+        <span class="tags-label">Popular Searches:</span>
+        <button class="search-tag-pill active" onclick="filterByCategory('All')">All</button>
+        <button class="search-tag-pill" onclick="filterByCategory('Mobiles')">Mobiles</button>
+        <button class="search-tag-pill" onclick="filterByCategory('Electronics')">Laptops & Tech</button>
+        <button class="search-tag-pill" onclick="filterByCategory('Fashion')">Fashion</button>
+        <button class="search-tag-pill" onclick="filterByCategory('Home')">Home & Kitchen</button>
+        <button class="search-tag-pill" onclick="filterByCategory('Appliances')">Appliances</button>
+        <button class="search-tag-pill" onclick="filterByCategory('Beauty')">Beauty & Toys</button>
+        <button class="search-tag-pill" onclick="filterByCategory('Grocery')">Grocery</button>
+        <button class="search-tag-pill highlight" onclick="filterByCategory('Top Offers')">🔥 Top Offers</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================== -->
+  <main class="main-content">
+    
+    <!-- Hero Banner Carousel -->
+    <section class="hero-carousel" id="heroCarousel">
+      <div class="carousel-slides" id="carouselSlides">
+        <div class="slide" style="background: linear-gradient(90deg, #0f2027 0%, #203a43 50%, #2c5364 100%);">
+          <div class="slide-content">
+            <span class="slide-tag">Big Billion Days Special</span>
+            <h1 class="slide-title">Flagship Smartphones Sale</h1>
+            <p class="slide-desc">Up to 40% Off on Apple iPhone 15, Samsung Galaxy S24 Ultra & OnePlus 12. Extra ₹5,000 Bank Exchange Bonus!</p>
+            <button class="slide-btn" onclick="filterByCategory('Mobiles')">Shop Mobiles Now</button>
+          </div>
+        </div>
+        <div class="slide" style="background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);">
+          <div class="slide-content">
+            <span class="slide-tag">Tech Shopping Fest</span>
+            <h1 class="slide-title">Next-Gen Laptops & Audio</h1>
+            <p class="slide-desc">Save up to ₹25,000 on M3 MacBooks, Gaming Laptops & Sony Noise Cancelling Headphones.</p>
+            <button class="slide-btn" onclick="filterByCategory('Electronics')">Explore Tech Deals</button>
+          </div>
+        </div>
+        <div class="slide" style="background: linear-gradient(90deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);">
+          <div class="slide-content">
+            <span class="slide-tag">Trendsetter Collection</span>
+            <h1 class="slide-title">Fashion Wardrobe Refresh</h1>
+            <p class="slide-desc">Flat 50-80% Off on Top Clothing Brands, Nike Sneakers & Designer Accessories.</p>
+            <button class="slide-btn" onclick="filterByCategory('Fashion')">Shop Fashion</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="carousel-arrow prev" onclick="moveSlide(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="carousel-arrow next" onclick="moveSlide(1)"><i class="fa-solid fa-chevron-right"></i></button>
+
+      <div class="carousel-dots" id="carouselDots">
+        <span class="dot active" onclick="goToSlide(0)"></span>
+        <span class="dot" onclick="goToSlide(1)"></span>
+        <span class="dot" onclick="goToSlide(2)"></span>
+      </div>
+    </section>
+
+    <!-- Deals of the Day Flash Sale -->
+    <section class="deals-section">
+      <div class="deals-header">
+        <div class="deals-title-box">
+          <h2>Deals of the Day</h2>
+          <div class="timer-box">
+            <i class="fa-regular fa-clock" style="color: var(--fk-red);"></i>
+            <span>Ending in:</span>
+            <span class="timer-pill" id="dealTimer">07 : 42 : 18</span>
+          </div>
+        </div>
+        <button class="view-all-btn" onclick="filterByCategory('Top Offers')">VIEW ALL</button>
+      </div>
+
+      <div class="deals-grid" id="dealsGrid">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </section>
+
+    <!-- Catalog Layout (Sidebar Filters + Product Grid) -->
+    <div class="catalog-container">
+      
+      <!-- Filters Sidebar -->
+      <aside class="filters-sidebar">
+        <div class="filters-header">
+          <span class="filters-title">Filters</span>
+          <button class="clear-filters-btn" onclick="resetFilters()">Clear All</button>
+        </div>
+
+        <!-- Flipkart Assured Toggle -->
+        <div class="filter-group">
+          <div class="assured-toggle-box">
+            <div class="assured-badge-img">
+              <i class="fa-solid fa-shield-halved"></i> Flipkart <span>Assured</span>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="assuredFilter" onchange="applyFilters()">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Categories Filter -->
+        <div class="filter-group">
+          <span class="filter-label">Categories</span>
+          <div class="filter-category-list" id="categoryFilterList">
+            <div class="filter-category-item active" onclick="setCategoryFilter('All')"><span>All Categories</span></div>
+            <div class="filter-category-item" onclick="setCategoryFilter('Mobiles')"><span>Mobiles & Tablets</span></div>
+            <div class="filter-category-item" onclick="setCategoryFilter('Electronics')"><span>Electronics & Laptops</span></div>
+            <div class="filter-category-item" onclick="setCategoryFilter('Fashion')"><span>Fashion & Apparel</span></div>
+            <div class="filter-category-item" onclick="setCategoryFilter('Home')"><span>Home & Furniture</span></div>
+            <div class="filter-category-item" onclick="setCategoryFilter('Appliances')"><span>TV & Appliances</span></div>
+            <div class="filter-category-item" onclick="setCategoryFilter('Beauty')"><span>Beauty & Toys</span></div>
+          </div>
+        </div>
+
+        <!-- Price Range Filter -->
+        <div class="filter-group">
+          <span class="filter-label">Price Range</span>
+          <div class="price-slider-box">
+            <input type="range" class="range-input" id="priceRange" min="0" max="250000" step="5000" value="250000" oninput="updatePriceValue(this.value)" onchange="applyFilters()">
+            <div class="price-values">
+              <span>₹0</span>
+              <span id="maxPriceLabel">Max: ₹2,50,000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Brand Filter -->
+        <div class="filter-group">
+          <span class="filter-label">Brand</span>
+          <div id="brandCheckboxesList">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Customer Rating Filter -->
+        <div class="filter-group">
+          <span class="filter-label">Customer Rating</span>
+          <label class="checkbox-option">
+            <input type="radio" name="ratingFilter" value="4" onchange="applyFilters()"> 4★ & above
+          </label>
+          <label class="checkbox-option">
+            <input type="radio" name="ratingFilter" value="3" onchange="applyFilters()"> 3★ & above
+          </label>
+          <label class="checkbox-option">
+            <input type="radio" name="ratingFilter" value="0" checked onchange="applyFilters()"> All Ratings
+          </label>
+        </div>
+      </aside>
+
+      <!-- Products Column -->
+      <main class="products-column">
+        <!-- Top Controls Bar -->
+        <div class="catalog-bar">
+          <span class="result-count" id="resultCount">Showing 16 products</span>
+          
+          <div class="sort-container">
+            <span class="sort-label">Sort By</span>
+            <div class="sort-options">
+              <button class="sort-btn active" onclick="setSort('relevance', this)">Relevance</button>
+              <button class="sort-btn" onclick="setSort('price-low', this)">Price -- Low to High</button>
+              <button class="sort-btn" onclick="setSort('price-high', this)">Price -- High to Low</button>
+              <button class="sort-btn" onclick="setSort('rating', this)">Customer Rating</button>
+              <button class="sort-btn" onclick="setSort('discount', this)">Discount</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="product-grid" id="productGrid">
+          <!-- Rendered dynamically by app.js -->
+        </div>
+      </main>
+
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       MODAL WINDOWS & DRAWERS
+       ========================================================================== -->
+
+  <!-- Product Detail Modal -->
+  <div class="modal-overlay" id="productDetailModal">
+    <div class="modal-card">
+      <button class="close-modal-btn" onclick="closeModal('productDetailModal')"><i class="fa-solid fa-xmark"></i></button>
+      <div class="detail-modal-grid" id="productDetailContent">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Modal -->
+  <div class="modal-overlay" id="cartModal">
+    <div class="modal-card cart-modal-card">
+      <button class="close-modal-btn" onclick="closeModal('cartModal')"><i class="fa-solid fa-xmark"></i></button>
+      <div class="cart-layout">
+        <div class="cart-items-section">
+          <h2 class="cart-header-title">My Cart (<span id="cartTotalItemsCount">0</span>)</h2>
+          <div id="cartItemsList">
+            <!-- Dynamic Cart Items -->
+          </div>
+        </div>
+
+        <!-- Price Summary Card -->
+        <div class="price-summary-card">
+          <span class="summary-title">Price Details</span>
+          <div class="summary-row">
+            <span>Price (<span id="summaryItemCount">0</span> items)</span>
+            <span id="summaryTotalMrp">₹0</span>
+          </div>
+          <div class="summary-row">
+            <span>Discount</span>
+            <span id="summaryTotalDiscount" style="color: var(--fk-green);">-₹0</span>
+          </div>
+          <div class="summary-row">
+            <span>Delivery Charges</span>
+            <span style="color: var(--fk-green); font-weight:700;">FREE</span>
+          </div>
+          <div class="summary-row total">
+            <span>Total Amount</span>
+            <span id="summaryFinalPayable">₹0</span>
+          </div>
+          <div class="savings-banner" id="summarySavingsBanner">
+            You will save ₹0 on this order
+          </div>
+          <button class="checkout-btn" onclick="startCheckout()">PLACE ORDER</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div class="modal-overlay" id="wishlistModal">
+    <div class="modal-card" style="max-width: 700px; padding: 1.5rem;">
+      <button class="close-modal-btn" onclick="closeModal('wishlistModal')"><i class="fa-solid fa-xmark"></i></button>
+      <h2 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem;">
+        My Wishlist (<span id="wishlistModalCount">0</span>)
+      </h2>
+      <div id="wishlistItemsList" style="display: flex; flex-direction: column; gap: 1rem; max-height: 60vh; overflow-y: auto;">
+        <!-- Rendered by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Multi-Step Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-card checkout-modal-card">
+      <button class="close-modal-btn" onclick="closeModal('checkoutModal')"><i class="fa-solid fa-xmark"></i></button>
+      
+      <div class="checkout-stepper">
+        <div class="step-item active" id="stepIndicator1">
+          <span class="step-num">1</span>
+          <span>Delivery Address</span>
+        </div>
+        <div class="step-item" id="stepIndicator2">
+          <span class="step-num">2</span>
+          <span>Payment Option</span>
+        </div>
+        <div class="step-item" id="stepIndicator3">
+          <span class="step-num">3</span>
+          <span>Order Complete</span>
+        </div>
+      </div>
+
+      <div class="checkout-body">
+        <!-- Step 1: Address Form -->
+        <div id="checkoutStep1">
+          <form onsubmit="proceedToPayment(event)" class="form-grid">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" required placeholder="e.g. Rahul Sharma" value="Rahul Sharma">
+            </div>
+            <div class="form-group">
+              <label>Mobile Number *</label>
+              <input type="tel" required placeholder="10-digit mobile number" value="9876543210">
+            </div>
+            <div class="form-group">
+              <label>Pincode *</label>
+              <input type="text" required placeholder="6-digit pincode" value="560001">
+            </div>
+            <div class="form-group">
+              <label>State *</label>
+              <input type="text" required placeholder="State" value="Karnataka">
+            </div>
+            <div class="form-group full">
+              <label>Flat, House No., Building, Street *</label>
+              <input type="text" required placeholder="House/Flat No., Street Name" value="Flat 402, Sunshine Apartments, MG Road">
+            </div>
+            <div class="form-group full" style="margin-top: 0.5rem;">
+              <button type="submit" class="checkout-btn" style="width: 100%;">SAVE & DELIVER HERE</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Step 2: Payment Selection -->
+        <div id="checkoutStep2" style="display: none;">
+          <form onsubmit="placeFinalOrder(event)" class="payment-methods-list">
+            <label class="payment-option active">
+              <input type="radio" name="paymentType" value="upi" checked>
+              <div class="payment-option-info">
+                <span class="payment-title"><i class="fa-solid fa-qrcode" style="color:var(--fk-blue);"></i> UPI (Google Pay / PhonePe / Paytm)</span>
+                <span class="payment-sub">Instant 10% discount applied with partner bank</span>
+              </div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="paymentType" value="card">
+              <div class="payment-option-info">
+                <span class="payment-title"><i class="fa-solid fa-credit-card" style="color:var(--fk-blue);"></i> Credit / Debit Card</span>
+                <span class="payment-sub">Visa, MasterCard, RuPay accepted</span>
+              </div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="paymentType" value="netbanking">
+              <div class="payment-option-info">
+                <span class="payment-title"><i class="fa-solid fa-building-columns" style="color:var(--fk-blue);"></i> Net Banking</span>
+                <span class="payment-sub">All major Indian banks supported</span>
+              </div>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="paymentType" value="cod">
+              <div class="payment-option-info">
+                <span class="payment-title"><i class="fa-solid fa-money-bill-wave" style="color:var(--fk-green);"></i> Cash on Delivery</span>
+                <span class="payment-sub">Pay via Cash / QR code at delivery</span>
+              </div>
+            </label>
+
+            <button type="submit" class="checkout-btn" style="width: 100%; margin-top: 1rem;">CONFIRM & PAY NOW</button>
+          </form>
+        </div>
+
+        <!-- Step 3: Success Screen -->
+        <div id="checkoutStep3" style="display: none;">
+          <div class="order-success-box">
+            <div class="success-icon-badge"><i class="fa-solid fa-check"></i></div>
+            <h2 style="font-size: 1.5rem; font-weight: 800; color: var(--text-main);">Order Placed Successfully!</h2>
+            <p style="color: var(--text-secondary); margin-top: 0.25rem;">Thank you for shopping on Flipkart MegaStore.</p>
+            
+            <div class="order-id-code" id="confirmedOrderId">ORDER #FK-89472910</div>
+
+            <div class="delivery-timeline">
+              <div class="timeline-line"></div>
+              <div class="timeline-step">
+                <div class="timeline-dot"><i class="fa-solid fa-check"></i></div>
+                <span>Order Placed</span>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-dot"><i class="fa-solid fa-box"></i></div>
+                <span>Packed</span>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-dot"><i class="fa-solid fa-truck-fast"></i></div>
+                <span>Shipped</span>
+              </div>
+              <div class="timeline-step">
+                <div class="timeline-dot" style="background:#e0e0e0;"><i class="fa-solid fa-house"></i></div>
+                <span>Delivery</span>
+              </div>
+            </div>
+
+            <button class="checkout-btn" style="margin-top: 1rem; width: 220px;" onclick="closeModal('checkoutModal'); resetFilters();">CONTINUE SHOPPING</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="loginModal">
+    <div class="modal-card" style="max-width: 450px; padding: 2rem; text-align: center;">
+      <button class="close-modal-btn" onclick="closeModal('loginModal')"><i class="fa-solid fa-xmark"></i></button>
+      <div style="font-size: 1.5rem; font-weight: 800; color: var(--fk-blue); margin-bottom: 0.5rem;">Flipkart Login</div>
+      <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">Get access to your Orders, Wishlist and Recommendations</p>
+      
+      <form onsubmit="handleLoginSubmit(event)" style="display: flex; flex-direction: column; gap: 1rem;">
+        <input type="text" id="loginInput" required placeholder="Enter Email / Mobile Number" value="user@flipkart.com" style="border: 1px solid var(--border-color); padding: 0.75rem; border-radius: var(--radius-xs);">
+        <button type="submit" class="checkout-btn">REQUEST OTP</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       FLOATING SHOPASSIST AI CHAT WIDGET
+       ========================================================================== -->
+  <button class="floating-support-btn" onclick="toggleChatWidget()">
+    <i class="fa-solid fa-headset" style="font-size: 1.1rem;"></i>
+    <span>ShopAssist Care</span>
+  </button>
+
+  <div class="chat-widget-window" id="chatWidgetWindow">
+    <div class="chat-widget-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar">F</div>
+        <div>
+          <div style="font-weight: 700; font-size: 0.9rem;">Flipkart Support Agent</div>
+          <div style="font-size: 0.7rem; opacity: 0.85;"><i class="fa-solid fa-circle" style="color: #55efc4; font-size: 0.5rem;"></i> Online | Instant Help</div>
+        </div>
+      </div>
+      <button onclick="toggleChatWidget()" style="color: #fff; font-size: 1rem;"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <div class="chat-widget-body" id="chatWidgetBody">
+      <div class="chat-msg bot">
+        👋 Hi! I am Flipkart's ShopAssist AI. How can I help you today? You can ask me about order status, return policy, or products!
+      </div>
+    </div>
+
+    <div class="chat-widget-footer">
+      <input type="text" class="chat-input" id="chatInput" placeholder="Type your query..." onkeypress="handleChatKeyPress(event)">
+      <button class="chat-send-btn" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane" style="font-size: 0.8rem;"></i></button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       SITE FOOTER
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-col">
+        <h4>ABOUT</h4>
+        <ul>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Flipkart Stories</a></li>
+          <li><a href="#">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>HELP</h4>
+        <ul>
+          <li><a href="#">Payments</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Cancellation & Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>CONSUMER POLICY</h4>
+        <ul>
+          <li><a href="#">Cancellation & Returns</a></li>
+          <li><a href="#">Terms Of Use</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Privacy</a></li>
+          <li><a href="#">EPR Compliance</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>SOCIAL</h4>
+        <ul>
+          <li><a href="#"><i class="fa-brands fa-facebook"></i> Facebook</a></li>
+          <li><a href="#"><i class="fa-brands fa-x-twitter"></i> Twitter / X</a></li>
+          <li><a href="#"><i class="fa-brands fa-youtube"></i> YouTube</a></li>
+          <li><a href="#"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 Flipkart MegaStore. All Rights Reserved.</div>
+      <div style="display: flex; gap: 1rem; font-size: 1.25rem;">
+        <i class="fa-brands fa-cc-visa"></i>
+        <i class="fa-brands fa-cc-mastercard"></i>
+        <i class="fa-brands fa-cc-paypal"></i>
+        <i class="fa-brands fa-google-pay"></i>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Logic JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>

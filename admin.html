@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flipkart Seller & Admin Portal | Store Management Dashboard</title>
+  <meta name="description" content="Manage products, track orders, and monitor sales metrics for Flipkart MegaStore.">
+  
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Admin Stylesheet -->
+  <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       SIDEBAR NAVIGATION
+       ========================================================================== -->
+  <aside class="admin-sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon-box">F</div>
+      <div class="brand-text-box">
+        <span class="brand-name">Flipkart</span>
+        <span class="brand-sub">Seller Hub <i class="fa-solid fa-star"></i></span>
+      </div>
+    </div>
+
+    <ul class="sidebar-menu">
+      <li class="menu-item active" onclick="switchTab('dashboard', this)">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Dashboard</span>
+      </li>
+      <li class="menu-item" onclick="switchTab('products', this)">
+        <i class="fa-solid fa-box-archive"></i>
+        <span>Products Catalog</span>
+      </li>
+      <li class="menu-item" onclick="switchTab('orders', this)">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span>Customer Orders</span>
+      </li>
+      <li class="menu-item" onclick="switchTab('customers', this)">
+        <i class="fa-solid fa-users"></i>
+        <span>Customers</span>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <button class="store-link-btn" onclick="window.location.href='index.html'">
+        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        <span>View Live Storefront</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       MAIN CONTENT CONTAINER
+       ========================================================================== -->
+  <main class="admin-main">
+    
+    <!-- Top Header Bar -->
+    <header class="admin-top-bar">
+      <h1 class="page-title" id="activePageTitle">Dashboard Overview</h1>
+
+      <div class="top-bar-right">
+        <div class="admin-profile-box">
+          <div class="admin-avatar">A</div>
+          <div class="admin-info">
+            <span class="admin-name">Admin Manager</span>
+            <span class="admin-role">Super Admin</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Body -->
+    <div class="admin-body">
+      
+      <!-- ==========================================================================
+           TAB 1: DASHBOARD OVERVIEW
+           ========================================================================== -->
+      <section class="tab-panel active" id="tabDashboard">
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon-box blue"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+            <div class="kpi-details">
+              <span class="kpi-label">Total Revenue</span>
+              <span class="kpi-value" id="kpiRevenue">₹12,48,500</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon-box green"><i class="fa-solid fa-cart-check"></i></div>
+            <div class="kpi-details">
+              <span class="kpi-label">Total Orders</span>
+              <span class="kpi-value" id="kpiOrders">142</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon-box purple"><i class="fa-solid fa-boxes-stacked"></i></div>
+            <div class="kpi-details">
+              <span class="kpi-label">Listed Products</span>
+              <span class="kpi-value" id="kpiProducts">12</span>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon-box orange"><i class="fa-solid fa-users"></i></div>
+            <div class="kpi-details">
+              <span class="kpi-label">Registered Customers</span>
+              <span class="kpi-value" id="kpiCustomers">1,250</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity Table -->
+        <div class="content-card">
+          <div class="card-header">
+            <h3 class="card-title">Recent Customer Orders</h3>
+            <button class="primary-btn" onclick="switchTab('orders', document.querySelectorAll('.menu-item')[2])">View All Orders</button>
+          </div>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Payment</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentOrdersTableBody">
+                <!-- Rendered by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           TAB 2: PRODUCTS CATALOG MANAGEMENT (CRUD)
+           ========================================================================== -->
+      <section class="tab-panel" id="tabProducts">
+        <div class="content-card">
+          <div class="card-header">
+            <h3 class="card-title">All Products (<span id="adminProductCount">0</span>)</h3>
+            <button class="primary-btn" onclick="openAddProductModal()">
+              <i class="fa-solid fa-plus"></i> Add New Product
+            </button>
+          </div>
+          
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Category</th>
+                  <th>Brand</th>
+                  <th>Price</th>
+                  <th>MRP</th>
+                  <th>Discount</th>
+                  <th>Assured</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsTableBody">
+                <!-- Rendered by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           TAB 3: CUSTOMER ORDERS MANAGEMENT
+           ========================================================================== -->
+      <section class="tab-panel" id="tabOrders">
+        <div class="content-card">
+          <div class="card-header">
+            <h3 class="card-title">Customer Orders Management</h3>
+          </div>
+          
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Payment Method</th>
+                  <th>Amount</th>
+                  <th>Fulfillment Status</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersTableBody">
+                <!-- Rendered by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           TAB 4: CUSTOMERS MANAGEMENT
+           ========================================================================== -->
+      <section class="tab-panel" id="tabCustomers">
+        <div class="content-card">
+          <div class="card-header">
+            <h3 class="card-title">Registered Customers Directory</h3>
+          </div>
+          <div class="table-responsive">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Customer Name</th>
+                  <th>Email Address</th>
+                  <th>Phone Number</th>
+                  <th>City / State</th>
+                  <th>Total Orders</th>
+                </tr>
+              </thead>
+              <tbody id="adminCustomersTableBody">
+                <!-- Rendered by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       MODAL DIALOGS
+       ========================================================================== -->
+
+  <!-- Add / Edit Product Modal -->
+  <div class="modal-overlay" id="productModal">
+    <div class="admin-modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="productModalTitle">Add New Product</h3>
+        <button onclick="closeAdminModal('productModal')" style="font-size:1.25rem; color:var(--text-muted);"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form onsubmit="handleProductFormSubmit(event)">
+        <div class="modal-body">
+          <input type="hidden" id="formProductId">
+          
+          <div class="form-grid">
+            <div class="form-group full">
+              <label>Product Title *</label>
+              <input type="text" id="formProductName" required placeholder="e.g. Sony PlayStation 5 Slim Digital Edition">
+            </div>
+
+            <div class="form-group">
+              <label>Category *</label>
+              <select id="formProductCategory" required>
+                <option value="Mobiles">Mobiles & Tablets</option>
+                <option value="Electronics">Electronics & Laptops</option>
+                <option value="Fashion">Fashion & Apparel</option>
+                <option value="Home">Home & Furniture</option>
+                <option value="Appliances">TV & Appliances</option>
+                <option value="Beauty">Beauty & Toys</option>
+                <option value="Grocery">Grocery</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label>Brand *</label>
+              <input type="text" id="formProductBrand" required placeholder="e.g. Sony">
+            </div>
+
+            <div class="form-group">
+              <label>Selling Price (₹) *</label>
+              <input type="number" id="formProductPrice" required placeholder="44990">
+            </div>
+
+            <div class="form-group">
+              <label>Original MRP (₹) *</label>
+              <input type="number" id="formProductMrp" required placeholder="54990">
+            </div>
+
+            <div class="form-group full">
+              <label>Product Image URL *</label>
+              <input type="url" id="formProductImage" required placeholder="https://images.unsplash.com/photo-...">
+            </div>
+
+            <div class="form-group">
+              <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; margin-top:0.5rem;">
+                <input type="checkbox" id="formProductAssured" checked style="width:18px; height:18px; accent-color:var(--fk-blue);">
+                Flipkart Assured Product
+              </label>
+            </div>
+
+            <div class="form-group">
+              <label style="display:flex; align-items:center; gap:0.5rem; cursor:pointer; margin-top:0.5rem;">
+                <input type="checkbox" id="formProductDeal" style="width:18px; height:18px; accent-color:var(--fk-orange);">
+                Feature in Deals of the Day
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="cancel-btn" onclick="closeAdminModal('productModal')">Cancel</button>
+          <button type="submit" class="primary-btn">Save Product</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin JavaScript Logic -->
+  <script src="admin.js"></script>
+</body>
+</html>
